@@ -1,347 +1,470 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <title>Image Converter Hub</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+  <meta charset="UTF-8" />
+  <title>Image Converter • by Pradeep</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-        body {
-            margin: 0;
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-                Roboto, sans-serif;
-            background: #f5f6fb;
-            color: #1f2933;
-        }
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
 
-        /* NAVBAR */
-        .navbar {
-            position: sticky;
-            top: 0;
-            z-index: 10;
-            background: #ffffffcc;
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid #e1e4f0;
-        }
+  <style>
+    * {
+      box-sizing: border-box;
+    }
 
-        .navbar-inner {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 10px 18px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
+    :root {
+      --bg: #050816;
+      --accent: #6366f1;
+      --accent-soft: rgba(99, 102, 241, 0.15);
+      --accent-strong: #4f46e5;
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+      --card-bg: rgba(15, 23, 42, 0.86);
+      --border-subtle: rgba(148, 163, 184, 0.35);
+    }
 
-        .logo {
-            font-weight: 700;
-            font-size: 20px;
-            color: #e0245e;
-        }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, #1d4ed8 0, transparent 45%),
+        radial-gradient(circle at bottom right, #ec4899 0, transparent 50%),
+        radial-gradient(circle at top right, #22c55e 0, transparent 40%),
+        #020617;
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+    }
 
-        .logo span {
-            color: #2b4ef3;
-        }
+    /* NAVBAR */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: linear-gradient(
+        to bottom,
+        rgba(15, 23, 42, 0.9),
+        rgba(15, 23, 42, 0.4),
+        transparent
+      );
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+    }
 
-        .nav-links {
-            display: flex;
-            gap: 18px;
-            font-size: 14px;
-        }
+    .nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
 
-        .nav-links a {
-            text-decoration: none;
-            color: #4b5563;
-        }
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
 
-        .nav-links a:hover {
-            color: #111827;
-        }
+    .logo-mark {
+      width: 26px;
+      height: 26px;
+      border-radius: 10px;
+      background: radial-gradient(circle at 30% 20%, #ffffff, #6366f1);
+      box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.2),
+        0 10px 25px rgba(15, 23, 42, 0.7);
+    }
 
-        /* MAIN LAYOUT */
-        .page {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 24px 16px 40px;
-        }
+    .logo span {
+      color: #a5b4fc;
+    }
 
-        .hero {
-            display: grid;
-            grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-            gap: 24px;
-            align-items: center;
-            margin-bottom: 28px;
-        }
+    .nav-links {
+      display: flex;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
 
-        @media (max-width: 768px) {
-            .hero {
-                grid-template-columns: 1fr;
-                text-align: center;
-            }
-        }
+    .nav-links span {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      cursor: default;
+    }
 
-        .hero-title {
-            font-size: 32px;
-            font-weight: 700;
-            margin-bottom: 8px;
-        }
+    .nav-links .pill {
+      border-color: rgba(148, 163, 184, 0.4);
+      background: rgba(15, 23, 42, 0.8);
+      color: var(--accent);
+      font-weight: 500;
+    }
 
-        .hero-subtitle {
-            font-size: 14px;
-            color: #6b7280;
-            max-width: 420px;
-        }
+    /* MAIN LAYOUT */
+    .page {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px 40px;
+    }
 
-        .hero-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 4px 10px;
-            border-radius: 999px;
-            background: #eef2ff;
-            color: #3730a3;
-            font-size: 11px;
-            margin-bottom: 10px;
-        }
+    .layout {
+      max-width: 1080px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 28px;
+      align-items: center;
+    }
 
-        .hero-card {
-            background: #ffffff;
-            border-radius: 18px;
-            padding: 18px 20px;
-            box-shadow: 0 14px 35px rgba(15, 23, 42, 0.12);
-        }
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        text-align: center;
+      }
+    }
 
-        .hero-card h2 {
-            margin: 0 0 8px;
-            font-size: 18px;
-        }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px 4px 4px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
 
-        .hero-card p {
-            margin: 0 0 12px;
-            font-size: 13px;
-            color: #6b7280;
-        }
+    .eyebrow-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #ffffff, #22d3ee);
+      box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.3);
+    }
 
-        .form-group {
-            margin-bottom: 12px;
-            text-align: left;
-            font-size: 13px;
-        }
+    .hero-title {
+      font-size: 32px;
+      line-height: 1.15;
+      font-weight: 600;
+      margin: 4px 0 10px;
+    }
 
-        label {
-            display: block;
-            margin-bottom: 4px;
-            font-weight: 600;
-        }
+    .hero-title span {
+      background: linear-gradient(120deg, #38bdf8, #a855f7, #f97316);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
 
-        input[type="file"] {
-            width: 100%;
-            padding: 8px 10px;
-            border-radius: 10px;
-            border: 1px solid #d1d5db;
-            background: #f9fafb;
-            font-size: 13px;
-        }
+    .hero-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      max-width: 460px;
+    }
 
-        input[type="file"]:focus {
-            outline: none;
-            border-color: #2563eb;
-            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
-        }
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
 
-        .helper-text {
-            font-size: 11px;
-            color: #9ca3af;
-        }
+    .stat-pill {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+    }
 
-        /* TOOL GRID */
-        .tools-section-title {
-            font-size: 18px;
-            font-weight: 600;
-            margin: 8px 0 14px;
-        }
+    /* CARD */
+    .card {
+      background: var(--card-bg);
+      border-radius: 22px;
+      padding: 20px 20px 18px;
+      box-shadow: 0 26px 60px rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      backdrop-filter: blur(18px);
+    }
 
-        .tools-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 14px;
-        }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
 
-        .tool-card {
-            border: none;
-            text-align: left;
-            padding: 14px 14px 16px;
-            border-radius: 14px;
-            background: #ffffff;
-            cursor: pointer;
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
-            transition: transform 0.12s ease, box-shadow 0.12s ease,
-                background 0.12s ease;
-        }
+    .card-title {
+      font-size: 17px;
+      font-weight: 500;
+    }
 
-        .tool-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 26px rgba(15, 23, 42, 0.14);
-            background: #f3f4ff;
-        }
+    .badge {
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #c4b5fd;
+      border: 1px solid rgba(129, 140, 248, 0.6);
+    }
 
-        .tool-title {
-            font-size: 14px;
-            font-weight: 600;
-        }
+    .helper {
+      margin: 0 0 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
 
-        .tool-desc {
-            font-size: 12px;
-            color: #6b7280;
-        }
+    .form-group {
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
 
-        .pill {
-            align-self: flex-start;
-            margin-top: 4px;
-            padding: 3px 8px;
-            border-radius: 999px;
-            font-size: 10px;
-            background: #eef2ff;
-            color: #3730a3;
-        }
+    label {
+      display: block;
+      margin-bottom: 4px;
+      font-weight: 500;
+      color: #e5e7eb;
+    }
 
-        .footer {
-            margin-top: 26px;
-            font-size: 11px;
-            color: #9ca3af;
-            text-align: center;
-        }
+    input[type="file"] {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-muted);
+      font-size: 12px;
+    }
 
-        .footer span {
-            color: #111827;
-            font-weight: 600;
-        }
-    </style>
+    input[type="file"]::file-selector-button {
+      margin-right: 10px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: none;
+      background: var(--accent-soft);
+      color: #e5e7eb;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    input[type="file"]:focus-visible {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(129, 140, 248, 0.6);
+    }
+
+    .mini-hint {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .select-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-top: 8px;
+      margin-bottom: 14px;
+    }
+
+    select {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-main);
+      font-size: 13px;
+      outline: none;
+    }
+
+    select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(129, 140, 248, 0.6);
+    }
+
+    .pill-format {
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px dashed rgba(148, 163, 184, 0.6);
+      color: var(--text-muted);
+    }
+
+    .convert-btn {
+      width: 100%;
+      margin-top: 4px;
+      padding: 10px 0;
+      border-radius: 999px;
+      border: none;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--accent-strong), #ec4899);
+      color: #f9fafb;
+      box-shadow: 0 14px 35px rgba(236, 72, 153, 0.45);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.12s ease, box-shadow 0.12s ease,
+        filter 0.12s ease;
+    }
+
+    .convert-btn span.icon {
+      font-size: 16px;
+      transform: translateY(1px);
+    }
+
+    .convert-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+      box-shadow: 0 20px 50px rgba(79, 70, 229, 0.7);
+    }
+
+    .convert-btn:active {
+      transform: translateY(0);
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.9);
+    }
+
+    .card-footer {
+      margin-top: 10px;
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .card-footer span.highlight {
+      color: #a5b4fc;
+      font-weight: 500;
+    }
+
+    @media (max-width: 600px) {
+      .page {
+        padding-top: 18px;
+      }
+      .hero-title {
+        font-size: 26px;
+      }
+      .card {
+        padding: 18px 16px 16px;
+      }
+    }
+  </style>
 </head>
 <body>
-    <!-- Top navigation -->
-    <header class="navbar">
-        <div class="navbar-inner">
-            <div class="logo">I<span>Convert</span></div>
-            <nav class="nav-links">
-                <a href="#">Home</a>
-                <a href="#">Tools</a>
-                <a href="#">About</a>
-            </nav>
+  <!-- NAVBAR -->
+  <header class="nav">
+    <div class="nav-inner">
+      <div class="logo">
+        <div class="logo-mark"></div>
+        iConvert<span>.studio</span>
+      </div>
+      <div class="nav-links">
+        <span>Tools</span>
+        <span class="pill">Made with Flask</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="page">
+    <section class="layout">
+      <!-- LEFT SIDE: TEXT -->
+      <div class="hero">
+        <div class="eyebrow">
+          <div class="eyebrow-dot"></div>
+          Instant Image → PDF · DOCX · PPTX · JPG · PNG
         </div>
-    </header>
+        <h1 class="hero-title">
+          Convert your images with a
+          <span>clean & modern</span> workflow.
+        </h1>
+        <p class="hero-subtitle">
+          Upload a single image and download it in the format you need:
+          presentation-ready slides, documents for college, or quick JPG/PNG
+          exports — all in one place.
+        </p>
 
-    <!-- Main page -->
-    <main class="page">
-        <section class="hero">
-            <!-- Left text -->
-            <div>
-                <div class="hero-badge">Image → PDF · WORD · PPT · JPG · PNG</div>
-                <h1 class="hero-title">Every tool you need to convert images.</h1>
-                <p class="hero-subtitle">
-                    Upload one image and convert it to multiple popular formats in one place.
-                    Fast, simple and works on any device in your network.
-                </p>
-            </div>
-
-            <!-- Right upload card -->
-            <div class="hero-card">
-                <h2>Start here</h2>
-                <p>Select an image, then choose a tool below.</p>
-
-                <form action="/convert" method="POST" enctype="multipart/form-data">
-                    <div class="form-group">
-                        <label for="image">Select image file</label>
-                        <input
-                            type="file"
-                            id="image"
-                            name="image"
-                            accept="image/*"
-                            required
-                        />
-                        <div class="helper-text">
-                            Supported: JPG, PNG, JPEG and more
-                        </div>
-                    </div>
-
-                    <div class="tools-section-title">Conversion tools</div>
-
-                    <div class="tools-grid">
-                        <!-- Each card is a submit button with different value -->
-                        <button
-                            class="tool-card"
-                            type="submit"
-                            name="conversion_type"
-                            value="pdf"
-                        >
-                            <div class="tool-title">Image to PDF</div>
-                            <div class="tool-desc">
-                                Turn your picture into a shareable PDF document.
-                            </div>
-                            <div class="pill">Popular</div>
-                        </button>
-
-                        <button
-                            class="tool-card"
-                            type="submit"
-                            name="conversion_type"
-                            value="docx"
-                        >
-                            <div class="tool-title">Image to Word</div>
-                            <div class="tool-desc">
-                                Embed the image into a DOCX file for reports or notes.
-                            </div>
-                        </button>
-
-                        <button
-                            class="tool-card"
-                            type="submit"
-                            name="conversion_type"
-                            value="pptx"
-                        >
-                            <div class="tool-title">Image to PowerPoint</div>
-                            <div class="tool-desc">
-                                Create a slide with your image ready for presenting.
-                            </div>
-                        </button>
-
-                        <button
-                            class="tool-card"
-                            type="submit"
-                            name="conversion_type"
-                            value="png"
-                        >
-                            <div class="tool-title">Convert to PNG</div>
-                            <div class="tool-desc">
-                                High quality transparent-friendly PNG output.
-                            </div>
-                        </button>
-
-                        <button
-                            class="tool-card"
-                            type="submit"
-                            name="conversion_type"
-                            value="jpg"
-                        >
-                            <div class="tool-title">Convert to JPG</div>
-                            <div class="tool-desc">
-                                Standard JPG format for sharing and uploading.
-                            </div>
-                        </button>
-                    </div>
-                </form>
-            </div>
-        </section>
-
-        <div class="footer">
-            Built with <span>Python & Flask</span>. Host locally or deploy online later.
+        <div class="hero-stats">
+          <div class="stat-pill">⚡ No sign-up required</div>
+          <div class="stat-pill">💻 Works on mobile & desktop</div>
+          <div class="stat-pill">🧠 Built by Pradeep with Python</div>
         </div>
-    </main>
+      </div>
+
+      <!-- RIGHT SIDE: CARD WITH FORM -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Start a new conversion</div>
+          <span class="badge">Step 1 · Upload → Step 2 · Convert</span>
+        </div>
+        <p class="helper">
+          Choose an image and the target format. Your converted file will
+          download automatically.
+        </p>
+
+        <form action="/convert" method="POST" enctype="multipart/form-data">
+          <div class="form-group">
+            <label for="image">Select image file</label>
+            <input
+              type="file"
+              id="image"
+              name="image"
+              accept="image/*"
+              required
+            />
+            <div class="mini-hint">
+              Supported: JPG, JPEG, PNG and most common image types
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="conversion_type">Choose output format</label>
+            <div class="select-row">
+              <select id="conversion_type" name="conversion_type" required>
+                <option value="pdf">Convert to PDF</option>
+                <option value="docx">Convert to Word (.docx)</option>
+                <option value="pptx">Convert to PowerPoint (.pptx)</option>
+                <option value="png">Convert to PNG</option>
+                <option value="jpg">Convert to JPG</option>
+              </select>
+              <div class="pill-format">One click • Instant</div>
+            </div>
+          </div>
+
+          <button type="submit" class="convert-btn">
+            <span class="icon">⬇️</span>
+            Convert & Download
+          </button>
+        </form>
+
+        <div class="card-footer">
+          <span>Files are processed on the server and downloaded immediately.</span>
+          <span class="highlight">Perfect for college notes & mini-projects.</span>
+        </div>
+      </div>
+    </section>
+  </main>
 </body>
 </html>
